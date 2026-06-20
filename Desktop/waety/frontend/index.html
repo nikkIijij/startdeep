@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flood Risk Information Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🌊</div>
+          <div>
+            <h1>Flood Risk Information Assistant</h1>
+            <p class="subtitle">AI-Powered Early Preparedness · SDG 13 Climate Action</p>
+          </div>
+        </div>
+        <nav class="nav-tabs" role="tablist">
+          <button class="tab active" data-tab="chat" role="tab" aria-selected="true">Chat Assistant</button>
+          <button class="tab" data-tab="risk" role="tab" aria-selected="false">Risk Score</button>
+          <button class="tab" data-tab="checklist" role="tab" aria-selected="false">Checklist</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Chat Panel -->
+      <section id="panel-chat" class="panel active" role="tabpanel">
+        <div class="chat-layout">
+          <aside class="chat-sidebar">
+            <div class="info-card">
+              <h3>How it works</h3>
+              <ol>
+                <li>Ask a flood safety question</li>
+                <li>RAG searches verified guidelines</li>
+                <li>IBM Granite generates clear guidance</li>
+              </ol>
+            </div>
+            <div class="info-card">
+              <h3>Try asking</h3>
+              <button class="suggestion" data-question="What should my family do before a flood?">Before a flood preparation</button>
+              <button class="suggestion" data-question="Can I drink floodwater after boiling it?">Floodwater safety</button>
+              <button class="suggestion" data-question="What should I pack in an emergency bag?">Emergency kit items</button>
+              <button class="suggestion" data-question="What should I do if floodwater enters my house?">During flood actions</button>
+            </div>
+            <div class="info-card disclaimer">
+              <p>⚠️ This assistant provides preparedness guidance only. During emergencies, contact local authorities or dial <strong>112</strong>.</p>
+            </div>
+          </aside>
+
+          <div class="chat-main">
+            <div class="chat-toolbar">
+              <label for="language">Language:</label>
+              <select id="language">
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Gujarati">Gujarati</option>
+              </select>
+            </div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+              <div class="message assistant">
+                <div class="avatar">AI</div>
+                <div class="bubble">
+                  <p>Hello! I'm your Flood Risk Information Assistant. Ask me about flood preparedness, safety during floods, recovery steps, emergency kits, or evacuation planning.</p>
+                  <p class="muted">Information is sourced from verified disaster management guidelines.</p>
+                </div>
+              </div>
+            </div>
+            <form id="chat-form" class="chat-input-row">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask your flood safety question..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="send-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk Score Panel -->
+      <section id="panel-risk" class="panel" role="tabpanel" hidden>
+        <div class="risk-layout">
+          <form id="risk-form" class="risk-form card">
+            <h2>AI Flood Risk Score</h2>
+            <p class="muted">Assess your area's flood risk based on key factors.</p>
+
+            <label>
+              Area Name
+              <input type="text" id="area-name" placeholder="e.g. Varanasi Riverside" required />
+            </label>
+
+            <label>
+              Distance from River
+              <select id="distance" required>
+                <option value="">Select...</option>
+                <option value="very_close">Very close (&lt; 500m)</option>
+                <option value="close">Close (500m – 2km)</option>
+                <option value="moderate">Moderate (2km – 5km)</option>
+                <option value="far">Far (&gt; 5km)</option>
+              </select>
+            </label>
+
+            <label>
+              Recent Rainfall Level
+              <select id="rainfall" required>
+                <option value="">Select...</option>
+                <option value="heavy">Heavy (continuous rain)</option>
+                <option value="moderate">Moderate</option>
+                <option value="light">Light</option>
+                <option value="none">None / Dry</option>
+              </select>
+            </label>
+
+            <label>
+              Drainage Condition
+              <select id="drainage" required>
+                <option value="">Select...</option>
+                <option value="poor">Poor (frequent waterlogging)</option>
+                <option value="average">Average</option>
+                <option value="good">Good</option>
+              </select>
+            </label>
+
+            <label>
+              Terrain Elevation
+              <select id="elevation">
+                <option value="low_lying">Low-lying</option>
+                <option value="flat" selected>Flat</option>
+                <option value="elevated">Elevated</option>
+              </select>
+            </label>
+
+            <button type="submit" class="btn-primary">Calculate Risk Score</button>
+          </form>
+
+          <div id="risk-result" class="risk-result card hidden">
+            <div class="score-display">
+              <div class="score-circle" id="score-circle">
+                <span id="score-value">--</span>
+                <small>/ 100</small>
+              </div>
+              <div>
+                <h3 id="result-area">Area</h3>
+                <p class="risk-badge" id="risk-level">Risk Level</p>
+              </div>
+            </div>
+            <div class="factors" id="risk-factors"></div>
+            <h4>Recommendations</h4>
+            <ul id="risk-recommendations"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist Panel -->
+      <section id="panel-checklist" class="panel" role="tabpanel" hidden>
+        <div class="checklist-layout card">
+          <div class="checklist-header">
+            <h2>Preparedness Checklist</h2>
+            <p class="muted">Track your flood preparedness progress. Progress is saved locally.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-text" id="progress-text">0 of 0 completed</p>
+          </div>
+          <ul id="checklist-items" class="checklist-items"></ul>
+          <button id="reset-checklist" class="btn-secondary">Reset Checklist</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SDG 13: Climate Action · SDG 11: Sustainable Cities · SDG 3: Good Health</p>
+      <p class="muted">Powered by RAG + IBM Granite · Information from verified disaster guidelines</p>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
